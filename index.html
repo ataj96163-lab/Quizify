@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Quizify – Learn with Fun</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: #f4f4f4;
+    }
+    .container {
+      margin-top: 100px;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container" id="home">
+  <h1>Quizify – Learn with Fun 🎯</h1>
+  <p>Test your knowledge with fun quizzes!</p>
+  <button onclick="startQuiz()">Start Quiz</button>
+</div>
+
+<div class="container" id="quiz" style="display:none;">
+  <h2 id="question"></h2>
+  <div id="options"></div>
+  <button onclick="nextQuestion()">Next</button>
+  <h3 id="score"></h3>
+</div>
+
+<script>
+let questions = [
+  {
+    question: "Capital of India?",
+    options: ["Mumbai", "Delhi", "Kolkata", "Chennai"],
+    answer: "Delhi"
+  },
+  {
+    question: "2 + 2 = ?",
+    options: ["3", "4", "5", "6"],
+    answer: "4"
+  },
+  {
+    question: "Best language for ML?",
+    options: ["HTML", "CSS", "Python", "Java"],
+    answer: "Python"
+  }
+];
+
+let index = 0;
+let score = 0;
+
+function startQuiz() {
+  document.getElementById("home").style.display = "none";
+  document.getElementById("quiz").style.display = "block";
+  loadQuestion();
+}
+
+function loadQuestion() {
+  let q = questions[index];
+  document.getElementById("question").innerText = q.question;
+
+  let optionsHTML = "";
+  q.options.forEach(opt => {
+    optionsHTML += <button onclick="checkAnswer('${opt}')">${opt}</button><br>;
+  });
+
+  document.getElementById("options").innerHTML = optionsHTML;
+}
+
+function checkAnswer(selected) {
+  if (selected === questions[index].answer) {
+    score++;
+  }
+}
+
+function nextQuestion() {
+  index++;
+  if (index < questions.length) {
+    loadQuestion();
+  } else {
+    document.getElementById("question").innerText = "Quiz Completed!";
+    document.getElementById("options").innerHTML = "";
+    document.getElementById("score").innerText = "Your Score: " + score;
+  }
+}
+</script>
+
+</body>
+</html>
